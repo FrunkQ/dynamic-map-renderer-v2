@@ -163,7 +163,7 @@ export function isLocalSongsAvailable(): boolean { return isInProgressEnabled();
  *  no account, so unlike the streaming providers it is ON unless the
  *  GM turns it off: the key stores '0' for off. */
 export function isLocalSongsEnabled(): boolean {
-  // v2.20.4 — in progress: hidden on mappadux.com until it has been
+  // v2.20.6 — in progress: hidden on mappadux.com until it has been
   // listen-tested, like dice. A slot that already holds a song still plays.
   if (!isLocalSongsAvailable()) return false;
   try { return localStorage.getItem(SOUNDTRACK_LOCAL_KEY) !== '0'; }

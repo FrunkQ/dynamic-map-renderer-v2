@@ -758,8 +758,13 @@ export async function importBundleText(
       next.theme = bundle.theme;
       dirty = true;
     }
+    // Soundtracks are pack content, not creator identity: a pack without
+    // any must not inherit the previously loaded pack's tracks.
     if (bundle.soundtracks) {
       next.soundtracks = bundle.soundtracks;
+      dirty = true;
+    } else if (next.soundtracks) {
+      delete next.soundtracks;
       dirty = true;
     }
     if (typeof bundle.lastMapId === 'string' && bundle.lastMapId.length > 0) {

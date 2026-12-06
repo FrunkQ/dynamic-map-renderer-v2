@@ -1,12 +1,14 @@
 # Changelog
 
-## v2.20.4 - 2026-12-06
+## v2.20.6 - 2026-12-06
+
+Fixed: **Delete unused** in the audio library no longer offers to delete songs that are only used by a Soundtracks slot (local songs played by Vamper). Before, a song picked for Soundtracks counted as unused, and deleting it left the slot with nothing to play.
 
 Local songs (Vamper) in Soundtracks are now treated as in progress, like dice: on beta, localhost and previews as before, and hidden on mappadux.com until they have had a proper listening test. A slot that already holds a song keeps playing it.
 
-## v2.20.3 - 2026-12-06
+## v2.20.5 - 2026-12-06
 
-Fixed: **Delete unused** in the audio library no longer offers to delete songs that are only used by a Soundtracks slot (local songs played by Vamper). Before, a song picked for Soundtracks counted as unused, and deleting it left the slot with nothing to play.
+**Soundtracks now follow the pack you load.** Loading a map pack used to leave the Soundtracks panel showing whatever it held before, so you saw the previous pack's tracks instead of the ones you saved. Worse, adding or changing a track from there wrote those stale tracks back, so the next save really did carry the wrong links. The panel now reloads from the pack as soon as it loads, stops the old pack's music, and starts on Silence. A pack saved without soundtracks no longer inherits the tracks of the pack loaded before it, and New Map Pack starts with an empty panel too. (Same fix as v2.19.23 on main.)
 
 ## v2.20.2 - 2026-10-21
 

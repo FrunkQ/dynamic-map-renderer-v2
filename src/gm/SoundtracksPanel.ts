@@ -283,7 +283,13 @@ export class SoundtracksPanel {
     else                                (p as YouTubeSoundtrackPlayer).setVolume(target);
   }
 
-  refresh(): void {
+  /** Re-read the config from the host and re-render. Pass
+   *  `packChanged: true` when a different pack has just replaced the
+   *  workspace (Load Map Pack / New Map Pack): playback of the old
+   *  pack's track stops and the selection resets to Silence, so nothing
+   *  from the previous pack lingers in the panel. */
+  refresh(opts?: { packChanged?: boolean }): void {
+    if (opts?.packChanged) this._teardownAllPlayers();
     if (!isSoundtracksEnabled()) {
       this.panelEl.hidden = true;
       this._teardownAllPlayers();

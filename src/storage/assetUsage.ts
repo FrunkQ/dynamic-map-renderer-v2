@@ -20,7 +20,7 @@ export async function getUsedAudioAssetIds(): Promise<Set<string>> {
     if (cfg.motionTracker?.outgoingPingAssetId) used.add(cfg.motionTracker.outgoingPingAssetId);
     if (cfg.motionTracker?.returnPingAssetId)   used.add(cfg.motionTracker.returnPingAssetId);
   }
-  // v2.20.3 — a song used only by a Soundtracks slot (Vamper) is in use too,
+  // v2.20.6 — a song used only by a Soundtracks slot (Vamper) is in use too,
   // or "Delete unused" removes it and breaks the slot.
   const session = await loadSession();
   for (const slot of session?.soundtracks?.slots ?? []) {

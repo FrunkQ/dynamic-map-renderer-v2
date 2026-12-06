@@ -1,7 +1,7 @@
 {
   "name": "dynamic-map-renderer-v2",
   "private": true,
-  "version": "2.20.4",
+  "version": "2.20.6",
   "type": "module",
   "scripts": {
     "dev": "vite",
