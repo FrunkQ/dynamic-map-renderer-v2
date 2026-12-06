@@ -1,7 +1,7 @@
 {
   "name": "dynamic-map-renderer-v2",
   "private": true,
-  "version": "2.20.6",
+  "version": "2.20.7",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -50,6 +50,6 @@
     "polygon-clipping": "^0.15.7",
     "qrcode": "^1.5.4",
     "three": "^0.183.2",
-    "vamper": "github:FrunkQ/vamper#714867f83a3a9839b32a43d6e8e9af5d472c5d38"
+    "vamper": "github:FrunkQ/vamper#a67fd4a1d1bf0e73cb05963954af94e051395aac"
   }
 }

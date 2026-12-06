@@ -45,6 +45,9 @@ export class VamperSongPlayer {
     if (!blob) throw new Error(`Couldn't read "${asset.name}" from the audio library.`);
     this.looper ??= new Looper();
     this.looper.stop();
+    // Vamper keeps every loaded song in its rack (decoded audio, tens of MB
+    // each). Mappadux plays one song at a time, so drop the old ones first.
+    while (this.looper.songs.length) this.looper.remove(0);
     this.assetId = assetId;
     this.title   = asset.name;
     this.indexOf.clear();

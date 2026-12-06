@@ -212,7 +212,7 @@ crossfades. Clicking the progress bar jumps to that bar, which
 is the quick way to find a passage. The songs are ordinary
 library audio, so they travel in `.mappadux` packs with the
 slots that use them. The engine is
-[Vamper](https://vamper.starsystemx.com), which also works on
+[Vamper](https://vamper.sublime.co.uk), which also works on
 its own in a browser.
 
 ### Slot controls

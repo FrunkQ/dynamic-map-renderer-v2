@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.20.7 - 2026-12-06
+
+Mappadux now uses Vamper's latest engine for local-song soundtracks. Pause now fades out, and resume picks up a moment earlier on a bar line so the music doesn't restart mid-phrase. Songs are analysed once more on first play, because the engine's analysis changed. Switching between songs no longer keeps the old ones in memory. Vamper is credited in About, and the help links to its new site.
+
 ## v2.20.6 - 2026-12-06
 
 Fixed: **Delete unused** in the audio library no longer offers to delete songs that are only used by a Soundtracks slot (local songs played by Vamper). Before, a song picked for Soundtracks counted as unused, and deleting it left the slot with nothing to play.
