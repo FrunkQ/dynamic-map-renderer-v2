@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.20.3 - 2026-12-06
+
+Fixed: **Delete unused** in the audio library no longer offers to delete songs that are only used by a Soundtracks slot (local songs played by Vamper). Before, a song picked for Soundtracks counted as unused, and deleting it left the slot with nothing to play.
+
 ## v2.20.2 - 2026-10-21
 
 Internal: Mappadux now uses Vamper's latest engine. Local-song soundtracks behave as before; Vamper's two new features stay off here for now: **riff** cues (a passage that varies its bars instead of repeating them exactly) and the **voice pass** (changes wait for a gap in a sung line, using an 11 MB model downloaded on first use). Songs are analysed once more on first play, because the engine's analysis grew.

@@ -277,7 +277,7 @@ export class FreesoundModal {
 
     const ok = confirm(
       `Delete ${unused.length} unused audio asset${unused.length === 1 ? '' : 's'}?\n\n` +
-      'These aren\'t referenced by any map\'s soundboard slots, marker audio sources, or motion-tracker pings.\n\n' +
+      'These aren\'t referenced by any map\'s soundboard slots, marker audio sources, motion-tracker pings or soundtrack slots.\n\n' +
       'This cannot be undone.'
     );
     if (!ok) return;

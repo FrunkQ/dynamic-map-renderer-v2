@@ -1,9 +1,10 @@
-import { getAllConfigs, getAllMaps, getAllMapAssets } from './db.ts';
+import { getAllConfigs, getAllMaps, getAllMapAssets, loadSession } from './db.ts';
 
 /**
  * Compute the set of audio asset IDs currently referenced anywhere in the
  * saved library (soundboard slots, marker audio sources, motion-tracker pings
- * across every map). Used by My Library to flag unused assets so the GM
+ * across every map, plus local-song soundtrack slots, which live on the
+ * session rather than on a map). Used by My Library to flag unused assets so the GM
  * knows which can be safely deleted.
  */
 export async function getUsedAudioAssetIds(): Promise<Set<string>> {
@@ -18,6 +19,12 @@ export async function getUsedAudioAssetIds(): Promise<Set<string>> {
     }
     if (cfg.motionTracker?.outgoingPingAssetId) used.add(cfg.motionTracker.outgoingPingAssetId);
     if (cfg.motionTracker?.returnPingAssetId)   used.add(cfg.motionTracker.returnPingAssetId);
+  }
+  // v2.20.3 — a song used only by a Soundtracks slot (Vamper) is in use too,
+  // or "Delete unused" removes it and breaks the slot.
+  const session = await loadSession();
+  for (const slot of session?.soundtracks?.slots ?? []) {
+    if (slot.track?.kind === 'vamper') used.add(slot.track.assetId);
   }
   return used;
 }
