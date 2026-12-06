@@ -11,6 +11,8 @@
  * This module is the localStorage facade only.
  */
 
+import { isInProgressEnabled } from '../storage/featureFlags.ts';
+
 const WLED_ENDPOINTS_KEY = 'mappadux:stagecraft_wled_endpoints';
 const HA_CONFIG_KEY      = 'mappadux:stagecraft_ha';
 const QLC_CONFIG_KEY     = 'mappadux:stagecraft_qlc';
@@ -154,10 +156,16 @@ export function setSpotifyEnabled(enabled: boolean): void {
   } catch { /* private mode etc. — no-op */ }
 }
 
+/** Local songs are reachable at all (beta, localhost, previews; not production). */
+export function isLocalSongsAvailable(): boolean { return isInProgressEnabled(); }
+
 /** Local songs (your own files, played by the Vamper engine). Needs
  *  no account, so unlike the streaming providers it is ON unless the
  *  GM turns it off: the key stores '0' for off. */
 export function isLocalSongsEnabled(): boolean {
+  // v2.20.6 — in progress: hidden on mappadux.com until it has been
+  // listen-tested, like dice. A slot that already holds a song still plays.
+  if (!isLocalSongsAvailable()) return false;
   try { return localStorage.getItem(SOUNDTRACK_LOCAL_KEY) !== '0'; }
   catch { return true; }
 }

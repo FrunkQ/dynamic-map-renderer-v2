@@ -53,6 +53,7 @@ import {
   isYoutubeEnabled,
   setYoutubeEnabled,
   isLocalSongsEnabled,
+  isLocalSongsAvailable,
   setLocalSongsEnabled,
   isSpotifyEnabled,
   setSpotifyEnabled,
@@ -1243,7 +1244,7 @@ export class SettingsDialog {
     const wrap = document.createElement('div');
     wrap.className = 'settings-stagecraft-soundtracks';
 
-    wrap.appendChild(this._buildProviderToggleRow(
+    if (isLocalSongsAvailable()) wrap.appendChild(this._buildProviderToggleRow(
       'Enable local songs (Vamper)',
       'Your own music files from the audio library, nothing to sign in to. Each song is analysed once on this device (beats, bars, sections); slots that use the same song become passages of it, and switching between them changes the music on the next bar instead of crossfading. Uses the Vamper engine (github.com/FrunkQ/vamper).',
       isLocalSongsEnabled,
