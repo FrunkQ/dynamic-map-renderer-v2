@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.20.4 - 2026-12-06
+
+Local songs (Vamper) in Soundtracks are now treated as in progress, like dice: on beta, localhost and previews as before, and hidden on mappadux.com until they have had a proper listening test. A slot that already holds a song keeps playing it.
+
 ## v2.20.3 - 2026-12-06
 
 Fixed: **Delete unused** in the audio library no longer offers to delete songs that are only used by a Soundtracks slot (local songs played by Vamper). Before, a song picked for Soundtracks counted as unused, and deleting it left the slot with nothing to play.
