@@ -826,7 +826,10 @@ export class AboutDialog {
       'Pixels dice support uses <a href="https://gamewithpixels.com/" target="_blank" rel="noopener noreferrer">'
       + 'Pixels</a> by Systemic Games — '
       + '<a href="https://www.npmjs.com/package/@systemic-games/pixels-web-connect" target="_blank" rel="noopener noreferrer">'
-      + 'pixels-web-connect</a>, MIT.';
+      + 'pixels-web-connect</a>, MIT.'
+      // v2.20.7 — Vamper's licence asks for a visible credit with a link.
+      + ' Local-song soundtracks use <a href="https://github.com/FrunkQ/vamper" target="_blank" rel="noopener noreferrer">'
+      + 'Vamper</a>.';
     info.appendChild(credits);
 
     root.appendChild(info);

@@ -52,6 +52,9 @@ import {
   setQlcConfig,
   isYoutubeEnabled,
   setYoutubeEnabled,
+  isLocalSongsEnabled,
+  isLocalSongsAvailable,
+  setLocalSongsEnabled,
   isSpotifyEnabled,
   setSpotifyEnabled,
 } from '../stagecraft/stagecraftStorage.ts';
@@ -75,7 +78,6 @@ import {
 import {
   isInProgressEnabled,
   setInProgressEnabled,
-  inProgressFlagOrigin,
 } from '../storage/featureFlags.ts';
 import { generateId } from '../utils/id.ts';
 import { LLMClient } from '../ai/LLMClient.ts';
@@ -164,6 +166,8 @@ export class SettingsDialog {
     body.appendChild(this._buildScaledViewSection());
     // ── Performance section ──────────────────────────────────────────────
     body.appendChild(this._buildPerformanceSection());
+    // ── v2.20.8 Beta features: dice, local songs, Stagecraft lighting ─────
+    body.appendChild(this._buildBetaFeaturesSection());
     // ── Soundtracks — pack-level background music ──────────────────────
     // v2.15.43 — Promoted out of the in-progress gate. The YouTube
     // and Spotify paths have matured enough to ship; Lighting +
@@ -598,6 +602,29 @@ export class SettingsDialog {
   }
 
   // ─── Performance ────────────────────────────────────────────────────────
+
+  /** v2.20.8 — one remembered switch for features that ship before they are
+   *  finished: dice, local songs (Vamper), Stagecraft lighting + automation.
+   *  Off by default everywhere. Players need nothing: they follow the GM. */
+  private _buildBetaFeaturesSection(): HTMLElement {
+    const sec = mkSection('Beta features', 'Features that are usable but not finished yet: dice rolling for you and your players, local songs in Soundtracks (Vamper), and Stagecraft lighting and automation. Off by default; your choice is remembered in this browser.');
+    const row = document.createElement('div');
+    row.className = 'settings-danger-row';
+    const text = document.createElement('div');
+    text.innerHTML = '<strong>Turn on beta features</strong><br><span class="settings-stat-sub">Reload Mappadux after changing this so every panel picks it up.</span>';
+    const toggle = document.createElement('label');
+    toggle.className = 'toggle-switch';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = isInProgressEnabled();
+    input.addEventListener('change', () => setInProgressEnabled(input.checked));
+    const slider = document.createElement('span');
+    slider.className = 'toggle-slider';
+    toggle.append(input, slider);
+    row.append(text, toggle);
+    sec.appendChild(row);
+    return sec;
+  }
 
   private _buildPerformanceSection(): HTMLElement {
     const sec = mkSection(
@@ -1037,36 +1064,6 @@ export class SettingsDialog {
     const sec = mkSection('Danger Zone', 'Destructive actions. Make sure you have a Map Pack saved first if you want to keep anything.');
     sec.classList.add('settings-danger');
 
-    // ── In-progress features toggle (v2.15.17) ──────────────────
-    // Reveals the Settings UI for the v2.16 work (Stagecraft —
-    // Lighting + Automation) that ships ahead of being fully polished.
-    // Soundtracks graduated out in v2.15.43.
-    // Hidden by default in production; visible by default on beta /
-    // dev / deploy previews. Users with existing configurations are
-    // unaffected — the sidebar panels continue to work whenever
-    // they're configured, this flag only gates the Settings entry
-    // points. Reload required so newly-toggled-on sections render
-    // (the dialog only checks the flag at open time).
-    const flagRow = document.createElement('div');
-    flagRow.className = 'settings-danger-row';
-    const flagText = document.createElement('div');
-    flagText.innerHTML =
-      '<strong>Show in-progress features</strong><br>' +
-      '<span class="settings-stat-sub">' +
-      'Reveals configuration UI for features that ship ahead of their final polish. Off by default on production. Status: ' +
-      escapeHtml(inProgressFlagOrigin()) + '. Reload after toggling.' +
-      '</span>';
-    const flagToggle = document.createElement('label');
-    flagToggle.className = 'toggle-switch';
-    const flagInput = document.createElement('input');
-    flagInput.type = 'checkbox';
-    flagInput.checked = isInProgressEnabled();
-    flagInput.addEventListener('change', () => setInProgressEnabled(flagInput.checked));
-    const flagSlider = document.createElement('span');
-    flagSlider.className = 'toggle-slider';
-    flagToggle.append(flagInput, flagSlider);
-    flagRow.append(flagText, flagToggle);
-    sec.appendChild(flagRow);
 
     const row1 = document.createElement('div');
     row1.className = 'settings-danger-row';
@@ -1241,6 +1238,12 @@ export class SettingsDialog {
     const wrap = document.createElement('div');
     wrap.className = 'settings-stagecraft-soundtracks';
 
+    if (isLocalSongsAvailable()) wrap.appendChild(this._buildProviderToggleRow(
+      'Enable local songs (Vamper)',
+      'Your own music files from the audio library, nothing to sign in to. Each song is analysed once on this device (beats, bars, sections); slots that use the same song become passages of it, and switching between them changes the music on the next bar instead of crossfading. Uses the Vamper engine (github.com/FrunkQ/vamper).',
+      isLocalSongsEnabled,
+      setLocalSongsEnabled,
+    ));
     wrap.appendChild(this._buildProviderToggleRow(
       'Enable YouTube',
       'No sign-in needed. Plays via YouTube\'s public IFrame Player API.',

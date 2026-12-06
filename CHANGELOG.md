@@ -1,5 +1,39 @@
 # Changelog
 
+## v2.20.8 - 2026-12-06
+
+**Beta features have a switch in Settings.** Dice, local songs in Soundtracks (Vamper) and Stagecraft lighting and automation work but aren't finished, so they sit behind one **Beta features** switch in Settings, on mappadux.com and everywhere else. It is off by default and remembered in this browser; reload after changing it. Players need nothing: they get dice when their GM has beta features on. The old "Show in-progress features" toggle in the Danger Zone is gone, and beta.mappadux.com no longer turns these on by itself.
+
+## v2.20.7 - 2026-12-06
+
+Mappadux now uses Vamper's latest engine for local-song soundtracks. Pause now fades out, and resume picks up a moment earlier on a bar line so the music doesn't restart mid-phrase. Songs are analysed once more on first play, because the engine's analysis changed. Switching between songs no longer keeps the old ones in memory. Vamper is credited in About, and the help links to its new site.
+
+## v2.20.6 - 2026-12-06
+
+Fixed: **Delete unused** in the audio library no longer offers to delete songs that are only used by a Soundtracks slot (local songs played by Vamper). Before, a song picked for Soundtracks counted as unused, and deleting it left the slot with nothing to play.
+
+Local songs (Vamper) in Soundtracks are now treated as in progress, like dice: on beta, localhost and previews as before, and hidden on mappadux.com until they have had a proper listening test. A slot that already holds a song keeps playing it.
+
+## v2.20.5 - 2026-12-06
+
+**Soundtracks now follow the pack you load.** Loading a map pack used to leave the Soundtracks panel showing whatever it held before, so you saw the previous pack's tracks instead of the ones you saved. Worse, adding or changing a track from there wrote those stale tracks back, so the next save really did carry the wrong links. The panel now reloads from the pack as soon as it loads, stops the old pack's music, and starts on Silence. A pack saved without soundtracks no longer inherits the tracks of the pack loaded before it, and New Map Pack starts with an empty panel too. (Same fix as v2.19.23 on main.)
+
+## v2.20.2 - 2026-10-21
+
+Internal: Mappadux now uses Vamper's latest engine. Local-song soundtracks behave as before; Vamper's two new features stay off here for now: **riff** cues (a passage that varies its bars instead of repeating them exactly) and the **voice pass** (changes wait for a gap in a sung line, using an 11 MB model downloaded on first use). Songs are analysed once more on first play, because the engine's analysis grew.
+
+## v2.20.1 - 2026-10-21
+
+Vamper, the engine behind local-song soundtracks, is now MIT licensed (it was public domain), so its copyright notice travels with Mappadux like the other libraries in THIRD-PARTY-NOTICES.md. Mappadux now pins the Vamper commit that carries the new licence; the engine code is unchanged.
+
+## v2.20.0 - 2026-10-21
+
+**Local songs in Soundtracks, with music that changes on the beat.** Pick **Local song...** in an empty slot and choose a song from your audio library (or upload one). Give several slots the same song, each with its own Start / End - "Calm" on the quiet intro, "Combat" on the loud chorus - and switching between them no longer crossfades: the music changes on the next bar with a seamless join, like a film score, and the now-playing line counts down to it. The first play of a song finds its beats and bars, with a progress line; after that it is remembered on this device. Start / End snap to whole bars, so rough values are fine, and clicking the progress bar jumps to that bar.
+
+It needs no account, so it is on by default and the Soundtracks panel now appears for everyone; Settings > Soundtracks turns it off. Songs are ordinary library audio, so they travel in `.mappadux` packs with the slots that use them. Switching to or from YouTube and Spotify slots still crossfades.
+
+The engine is [Vamper](https://github.com/FrunkQ/vamper), installed from its GitHub repository pinned to a commit rather than copied, so improvements made and tested there arrive exactly. `npm run vamper:update` moves the pin to Vamper's latest main.
+
 ## v2.19.22 - 2026-09-08
 
 The relay now lives at `turn.starsystemx.com` rather than a `workers.dev` address. That is not cosmetic: `workers.dev` is a hostname routinely blocked by corporate and school firewalls, and those are exactly the restrictive networks a relay exists to rescue - a blocked endpoint would have meant no relay for precisely the people who need one.
