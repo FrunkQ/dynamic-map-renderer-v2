@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.20.8 - 2026-12-06
+
+**Beta features have a switch in Settings.** Dice, local songs in Soundtracks (Vamper) and Stagecraft lighting and automation work but aren't finished, so they sit behind one **Beta features** switch in Settings, on mappadux.com and everywhere else. It is off by default and remembered in this browser; reload after changing it. Players need nothing: they get dice when their GM has beta features on. The old "Show in-progress features" toggle in the Danger Zone is gone, and beta.mappadux.com no longer turns these on by itself.
+
 ## v2.20.7 - 2026-12-06
 
 Mappadux now uses Vamper's latest engine for local-song soundtracks. Pause now fades out, and resume picks up a moment earlier on a bar line so the music doesn't restart mid-phrase. Songs are analysed once more on first play, because the engine's analysis changed. Switching between songs no longer keeps the old ones in memory. Vamper is credited in About, and the help links to its new site.
