@@ -7260,6 +7260,7 @@ option.select-option--add {
 .dice-lanes { position: absolute; inset: 0; }
 .dice-lane { position: absolute; inset: 0; }
 .dice-faces { position: absolute; inset: 0; }
+.dice-3d { position: absolute; top: 0; left: 0; pointer-events: none; }
 .die { position: absolute; top: 0; left: 0; will-change: transform; }
 /* The total catches up with the dice: parked under where they landed. */
 .dice-caption {
