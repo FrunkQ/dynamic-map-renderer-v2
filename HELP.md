@@ -22,13 +22,14 @@ Pack-level actions live behind the hamburger.
 - **Storage** — How much of your browser's IndexedDB quota Mappadux is using. **Request persistent storage** asks the browser not to evict data under pressure.
 - **Display** — **UI scale** slider (75–150%) shrinks or grows the whole left-hand sidebar in proportion — fonts, padding, icons, popovers all scale together. The map canvas itself is untouched. Double-click the slider to reset to 100%.
 - **Scaled View** — toggle map transitions & animations.
+- **Beta features** *(v2.20.8)* — one switch, off by default and remembered in this browser, for features that work but aren't finished: **dice** (for you and your players, who follow your setting), **local songs** in Soundtracks (Vamper), and Stagecraft Lighting / Automation. Reload after changing it.
 - **Performance** — **Send only the first frame to local player windows** (for same-machine player windows where a 4K animated map is starving Chrome's decoder budget) and **Cap animated map texture at 1080p** (for remote players whose GPUs struggle with full-resolution video uploads). Both default off.
 - **Soundtracks** — enable / configure the soundtrack sources: local songs (Vamper), YouTube and Spotify.
 - **Player Permissions** *(v2.17)* — what connected players can do: allow pings, allow messages, let players move their own token, and *Full player UI in the GM preview window* (off by default — the inline preview stays a clean, non-registering preview unless you flip this on).
 - **Game System** *(v2.17)* — initiative order direction: High → Low (d20) or Low → High (roll-under systems).
 - **Reply Assistant (LLM)** *(v2.17)* — optional LLM that drafts replies to player messages. Walks you through it: **Base URL** (pre-filled with the LM Studio local address) → **API key** (blank for LM Studio; required for OpenRouter etc.) → **Test connection & fetch models** → pick the **Model** from the dropdown. Plus an editable system prompt. Everything stays between your browser and the endpoint you choose.
 - **API Keys (this browser only)** — Lists any external-service credentials stored locally (Freesound, Spotify Client ID, LLM key). Keys never travel in Map Pack exports; delete any of them here.
-- **Danger Zone** — **Delete DB** wipes IndexedDB but keeps API keys + projector calibration. **Delete All Data** wipes everything including local settings — acts like a fresh install. Also hides the **Show in-progress features** toggle (reveals the Stagecraft Lighting / Automation UI).
+- **Danger Zone** — **Delete DB** wipes IndexedDB but keeps API keys + projector calibration. **Delete All Data** wipes everything including local settings — acts like a fresh install.
 
 **About…** — Shows the pack's splash content (title, banner, body, creator links) and the always-on Mappadux footer (Discord, Ko-fi, GitHub, mappadux.com, MIT licence). Auto-opens on first run and after any **Load Map Pack** so you land on context.
 
@@ -285,7 +286,7 @@ not authorised for that browser.
 A thin reference + recall layer over WLED, Home Assistant, and
 QLC+. Mappadux remembers which preset goes with which map and
 fires it on map switch. The configuration UI is currently hidden
-behind the **Settings → Danger Zone → Show in-progress features**
+behind the **Settings → Beta features**
 toggle while the hardware-test pass continues. With the toggle on:
 
 - **WLED endpoints** — add one row per WLED-firmware device on

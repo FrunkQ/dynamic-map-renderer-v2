@@ -26,12 +26,10 @@ const IN_PROGRESS_KEY = 'mappadux:enable_in_progress_features';
  *  end up "on" by default which is exactly what we want for
  *  reviewing PRs. */
 function _defaultEnabled(): boolean {
-  if (typeof location === 'undefined') return false;
-  const host = location.hostname.toLowerCase();
-  // Treat www.mappadux.com (and a future apex mappadux.com) as
-  // production. Everything else is some form of preview / dev /
-  // beta and gets the in-progress UI on by default.
-  return !(host === 'www.mappadux.com' || host === 'mappadux.com');
+  // v2.20.8 — Beta features are OFF by default on every host, production
+  // included; the GM turns them on in Settings > Beta features and the
+  // choice is remembered in this browser.
+  return false;
 }
 
 /**
@@ -82,5 +80,5 @@ export function inProgressFlagOrigin(): string {
     if (raw === '1') return 'manually enabled';
     if (raw === '0') return 'manually disabled';
   } catch { /* fall through */ }
-  return _defaultEnabled() ? 'default on (beta / dev)' : 'default off (production)';
+  return 'off by default';
 }
