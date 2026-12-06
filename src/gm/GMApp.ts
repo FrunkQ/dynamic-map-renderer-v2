@@ -966,6 +966,15 @@ export class GMApp {
     this.soundtracksPanel.refresh();
   }
 
+  /** Re-read the session from IndexedDB into the Soundtracks panel's
+   *  cache after the workspace has been replaced by another pack (Load
+   *  Map Pack / New Map Pack). Without this the panel kept showing, and
+   *  on the next edit wrote back, the previous pack's soundtracks. */
+  private async _reloadSoundtracksForNewPack(): Promise<void> {
+    this._session = (await loadSession()) ?? null;
+    this.soundtracksPanel?.refresh({ packChanged: true });
+  }
+
   /**
    * Push the current CanvasTransform out to every consumer: Three.js
    * camera (via Renderer), MarkerLayer's internal frustum, and trigger
@@ -8187,6 +8196,7 @@ export class GMApp {
       await this._reloadLibIcons();
       await this.populateMapList();
       void this._refreshPackNameInput();
+      await this._reloadSoundtracksForNewPack();
       applyTheme(existing?.theme); // keep the creator's theme (default if none)
       this.setStatus('New pack ready — empty workspace', 'ok');
     } catch (err) {
@@ -8466,6 +8476,9 @@ export class GMApp {
       // Re-apply theme so any creator-supplied look from the bundle takes effect.
       const importedSession = await loadSession();
       applyTheme(importedSession?.theme);
+      // The loaded pack's soundtracks replace the previous pack's in the
+      // Soundtracks panel (its cache would otherwise still hold the old ones).
+      await this._reloadSoundtracksForNewPack();
 
       // v2.17.11 — the pack's GM/system preferences (measurement scale,
       // initiative direction, player permissions) were applied to

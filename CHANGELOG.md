@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.20.5 - 2026-12-06
+
+**Soundtracks now follow the pack you load.** Loading a map pack used to leave the Soundtracks panel showing whatever it held before, so you saw the previous pack's tracks instead of the ones you saved. Worse, adding or changing a track from there wrote those stale tracks back, so the next save really did carry the wrong links. The panel now reloads from the pack as soon as it loads, stops the old pack's music, and starts on Silence. A pack saved without soundtracks no longer inherits the tracks of the pack loaded before it, and New Map Pack starts with an empty panel too. (Same fix as v2.19.23 on main.)
+
 ## v2.20.2 - 2026-10-21
 
 Internal: Mappadux now uses Vamper's latest engine. Local-song soundtracks behave as before; Vamper's two new features stay off here for now: **riff** cues (a passage that varies its bars instead of repeating them exactly) and the **voice pass** (changes wait for a gap in a sung line, using an 11 MB model downloaded on first use). Songs are analysed once more on first play, because the engine's analysis grew.
