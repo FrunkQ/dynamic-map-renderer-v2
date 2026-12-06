@@ -17,8 +17,8 @@ describe('dice visibility', () => {
     expect(detailFor('table', c)).toBe('full');
     expect(detailFor('other', c)).toBe('line');
     expect(detailFor('gm', c)).toBe('line');
-    // 'auto': the table screen is already showing it, so the roller looks up
-    expect(detailFor('roller', c)).toBe('line');
+    // v2.21: the roller always gets their own throw by default
+    expect(detailFor('roller', c)).toBe('full');
   });
 
   it('the roller keeps the animation when the table is not staging it', () => {
@@ -29,11 +29,12 @@ describe('dice visibility', () => {
   it('auto hands the show to the table only when there IS a table screen', () => {
     // No projector connected: "everyone is looking up at it" is false, so the
     // roller would otherwise be left with a line and nothing to look at.
-    expect(detailFor('roller', ctx({ tableConnected: false }))).toBe('full');
-    expect(detailFor('roller', ctx({ tableConnected: true }))).toBe('line');
+    const auto = { rollerDetail: 'auto' as const };
+    expect(detailFor('roller', ctx({ tableConnected: false }, auto))).toBe('full');
+    expect(detailFor('roller', ctx({ tableConnected: true }, auto))).toBe('line');
     // Not knowing counts as connected, so a caller that cannot tell keeps the
     // documented rule.
-    expect(detailFor('roller', ctx())).toBe('line');
+    expect(detailFor('roller', ctx({}, auto))).toBe('line');
   });
 
   it('the GM never gets an animation, only a feed line', () => {

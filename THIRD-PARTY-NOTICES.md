@@ -29,6 +29,12 @@ The map renderer. <https://threejs.org/>
 
 > Copyright © 2010-2026 three.js authors
 
+### cannon-es (MIT)
+
+Physics for the 3D dice throw (`src/dice/diceSim.ts`), loaded only when
+someone first sees a roll. <https://github.com/pmndrs/cannon-es> —
+Copyright (c) 2015 cannon.js Authors, Copyright (c) 2020 pmndrs.
+
 ### PeerJS (MIT)
 
 Player and projector connections. <https://peerjs.com/>
@@ -47,7 +53,7 @@ The join QR code. <https://github.com/soldair/node-qrcode>
 
 > Copyright (c) Ryan Day
 
-### Vamper (MIT)
+### Vamper (MIT, with a credit)
 
 Local-song soundtracks: beat / bar analysis and bar-quantised
 changes with seamless joins (`src/audio/VamperSongPlayer.ts`).
