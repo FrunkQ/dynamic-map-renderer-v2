@@ -25,6 +25,15 @@ import { buildDie, type DieElement } from './dieShapes.ts';
 import { skinFor } from './dieColors.ts';
 import { bouncePath, captionSpot, type Point } from './dicePath.ts';
 import { resolveDiceRender } from '../storage/localSettings.ts';
+import type { Throw3DHandle } from './Dice3DThrow.ts';
+
+/** Above this many dice the 2D throw is clearer (and cheaper) than a pile. */
+const MAX_3D_DICE = 12;
+
+/** A cheap check before loading the 3D chunk; the chunk checks properly. */
+function _webglLikely(): boolean {
+  return typeof window !== 'undefined' && typeof (window as { WebGLRenderingContext?: unknown }).WebGLRenderingContext !== 'undefined';
+}
 
 export interface DiceShow {
   rollId: string;
@@ -80,6 +89,10 @@ export class DiceLayer {
   private readonly lingerMs: number;
   private readonly mode: 'viewer' | 'table';
   private seq = 0;
+  /** The 3D throw showing for each roller, so it can be torn down. */
+  private throws3d = new Map<string, Throw3DHandle>();
+  /** The latest throw per roller: a slow chunk load must not land an old roll. */
+  private throwTokens = new Map<string, number>();
 
   /** `mode` sizes things — a table screen is read from across a room — and sets
    *  how long dice sit there before fading. */
@@ -112,16 +125,80 @@ export class DiceLayer {
     lane.style.setProperty('--die-ink', skin.ink);
     lane.style.setProperty('--roller-color', d.rollerColor);
 
-    const faces = document.createElement('div');
-    faces.className = 'dice-faces';
-    lane.append(faces);
-
     const surface = this._surface();
-    const dieSize = this.mode === 'table' ? 54 : 30;
     const inset = this.mode === 'table'
       ? { top: 16, right: 16, bottom: 48, left: 16 }
       // Clear of the dice tray along the bottom, and of the chrome up top.
       : { top: 44, right: 16, bottom: 84, left: 16 };
+
+    // v2.21 — real 3D dice, thrown by physics, when this screen can draw them.
+    // The 2D dice below stay for plain style, reduced motion, huge pools, a
+    // device without WebGL, and as the fallback if the 3D chunk fails to load.
+    if (style === 'shaped' && !this.reduced && d.outcome.dice.length > 0
+        && d.outcome.dice.length <= MAX_3D_DICE && _webglLikely()) {
+      if (d.whisper) lane.classList.add('is-whisper');
+      this._show3D(lane, d, skin, surface, inset);
+      return;
+    }
+    this._show2D(lane, d, style, surface, inset);
+  }
+
+  /** The 3D throw: lazy-load the renderer, play the sim, land, caption. */
+  private _show3D(
+    lane: HTMLElement, d: DiceShow, skin: ReturnType<typeof skinFor>,
+    surface: { width: number; height: number }, inset: { top: number; right: number; bottom: number; left: number },
+  ): void {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'dice-3d';
+    canvas.style.width = `${surface.width}px`;
+    canvas.style.height = `${surface.height}px`;
+    lane.append(canvas);
+    const caption = this._caption(d);
+    lane.append(caption);
+    const token = ++this.seq;
+    this.throwTokens.set(d.rollerKey, token);
+    const dieSize = this.mode === 'table' ? 88 : 60;
+    void import('./Dice3DThrow.ts').then(({ throw3D, webglAvailable }) => {
+      if (this.throwTokens.get(d.rollerKey) !== token) return;   // rolled again meanwhile
+      if (!webglAvailable()) throw new Error('no webgl');
+      const handle = throw3D({
+        canvas, width: surface.width, height: surface.height, dieSize, inset,
+        dice: d.outcome.dice, rollId: d.rollId, skin, shadows: this.mode === 'table',
+      });
+      this.throws3d.set(d.rollerKey, handle);
+      return handle.landed.then((rests) => {
+        if (this.throwTokens.get(d.rollerKey) !== token) return;
+        const spot = captionSpot(rests.map((r) => ({ x: r.x - dieSize / 2, y: r.y - dieSize / 2, rot: 0 })), {
+          ...surface, dieSize, captionWidth: 150, bottomInset: inset.bottom,
+        });
+        caption.style.transform = `translate(${Math.round(spot.x)}px, ${Math.round(spot.y)}px) translateX(-50%)`;
+        const dieEls = d.outcome.dice.map((_, i) => ({
+          el: canvas, setValue: () => {}, setCrit: (c: 'good' | 'bad' | null) => handle.setCrit(i, c),
+        }));
+        this._land(lane, dieEls, d);
+      });
+    }).catch(() => {
+      if (this.throwTokens.get(d.rollerKey) !== token) return;
+      this._dispose3D(d.rollerKey);
+      lane.replaceChildren();
+      this._show2D(lane, d, 'shaped', surface, inset);
+    });
+  }
+
+  private _dispose3D(rollerKey: string): void {
+    this.throws3d.get(rollerKey)?.dispose();
+    this.throws3d.delete(rollerKey);
+  }
+
+  /** The 2D dice (v2.19): flat shapes on a scripted bounce path. */
+  private _show2D(
+    lane: HTMLElement, d: DiceShow, style: 'shaped' | 'plain',
+    surface: { width: number; height: number }, inset: { top: number; right: number; bottom: number; left: number },
+  ): void {
+    const faces = document.createElement('div');
+    faces.className = 'dice-faces';
+    lane.append(faces);
+    const dieSize = this.mode === 'table' ? 54 : 30;
 
     const throwSeed = ++this.seq * 977;
     const dieEls: DieElement[] = [];
@@ -229,6 +306,7 @@ export class DiceLayer {
       lane.classList.add('is-leaving');
       const gone = setTimeout(() => {
         lane.remove();
+        this._dispose3D(rollerKey);
         this.lanes.delete(rollerKey);
         this.fades.delete(rollerKey);
       }, FADE_MS);
@@ -293,6 +371,9 @@ export class DiceLayer {
     this.tumbles.clear();
     for (const pending of this.fades.values()) for (const t of pending) clearTimeout(t);
     this.fades.clear();
+    for (const h of this.throws3d.values()) h.dispose();
+    this.throws3d.clear();
+    this.throwTokens.clear();
     this.lanes.clear();
     this.laneHost.replaceChildren();
     this.lineHost.replaceChildren();
@@ -339,6 +420,7 @@ export class DiceLayer {
     const running = this.tumbles.get(d.rollerKey);
     if (running !== undefined) { clearInterval(running); this.tumbles.delete(d.rollerKey); }
     this._cancelFade(d.rollerKey);
+    this._dispose3D(d.rollerKey);
     const existing = this.lanes.get(d.rollerKey);
     if (existing) {
       // Rolling again catches a fading throw and brings it back.
@@ -360,6 +442,7 @@ export class DiceLayer {
       const stale = this.tumbles.get(oldestKey);
       if (stale !== undefined) { clearInterval(stale); this.tumbles.delete(oldestKey); }
       this._cancelFade(oldestKey);
+      this._dispose3D(oldestKey);
     }
     return lane;
   }

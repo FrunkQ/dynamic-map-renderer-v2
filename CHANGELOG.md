@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.21.0 - 2026-12-06
+
+**Dice you can watch roll.** With Beta features on, a roll is now thrown as real 3D dice: they fly across the map, bounce off the edges and each other, tumble and settle, and the number on top is the roll. The result is still decided the moment you tap, so every screen lands on the same faces (and, from the same throw, rolls the same way). The face each die lands on turns to read upright, a natural maximum glows gold, and dice advantage threw away are see-through. The roller now always sees their own throw by default; shared screens still follow the pack's who-sees-what settings, and the GM still gets every roll as a line in the player's chat. Plain numbers in Settings > Performance, reduced motion, rolls of more than 12 dice, and devices without WebGL keep the flat dice. The 3D dice load only when someone first rolls (about 28 kB).
+
 ## v2.20.8 - 2026-12-06
 
 **Beta features have a switch in Settings.** Dice, local songs in Soundtracks (Vamper) and Stagecraft lighting and automation work but aren't finished, so they sit behind one **Beta features** switch in Settings, on mappadux.com and everywhere else. It is off by default and remembered in this browser; reload after changing it. Players need nothing: they get dice when their GM has beta features on. The old "Show in-progress features" toggle in the Danger Zone is gone, and beta.mappadux.com no longer turns these on by itself.

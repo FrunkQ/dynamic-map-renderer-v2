@@ -273,6 +273,16 @@ the table's stick PC, with a player's phone second:
 
 Whatever draws it, the faces come down the wire. See section 4.
 
+### 6.1 v2.21 — real 3D throw
+
+Shaped dice are now a physics throw (`src/dice/diceSim.ts`, cannon-es) drawn
+in WebGL (`src/rendering/Dice3DThrow.ts`, three.js, a lazy chunk). Simulate,
+then relabel: each screen throws the dice with a seed from the roll id, reads
+which face landed on top, and numbers the die so that face shows the decided
+value. Faces always match; trajectories match too, given the same engine. The
+roller's default is now `full` (Alex, 6 Dec 2026). The 2D dice above remain
+for plain style, reduced motion, more than 12 dice, no WebGL, or a failed load.
+
 ## 7. Physical dice (Pixels) — BUILT, UNVERIFIED against hardware
 
 Pixels are Bluetooth dice with an accelerometer and LEDs. They fit this design

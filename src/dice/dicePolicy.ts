@@ -56,7 +56,8 @@ export const DEFAULT_DICE_POLICY: DicePolicy = {
   gmRollsPublic:      false,
   othersDetail:       'line',
   tableDetail:        'full',
-  rollerDetail:       'auto',
+  // v2.21 — the roller always gets their own throw by default (Alex's call).
+  rollerDetail:       'full',
   celebrate:          'high',
 };
 
