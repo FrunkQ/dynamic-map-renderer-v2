@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.19.23 - 2026-12-06
+
+**Soundtracks now follow the pack you load.** Loading a map pack used to leave the Soundtracks panel showing whatever it held before, so you saw the previous pack's tracks instead of the ones you saved. Worse, adding or changing a track from there wrote those stale tracks back, so the next save really did carry the wrong links. The panel now reloads from the pack as soon as it loads, stops the old pack's music, and starts on Silence. A pack saved without soundtracks no longer inherits the tracks of the pack loaded before it, and New Map Pack starts with an empty panel too.
+
 ## v2.19.22 - 2026-09-08
 
 The relay now lives at `turn.starsystemx.com` rather than a `workers.dev` address. That is not cosmetic: `workers.dev` is a hostname routinely blocked by corporate and school firewalls, and those are exactly the restrictive networks a relay exists to rescue - a blocked endpoint would have meant no relay for precisely the people who need one.
